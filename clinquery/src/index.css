@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-text font-sans antialiased selection:bg-cyan/25 selection:text-white;
+    background-image:
+      radial-gradient(960px 440px at 86% -10%, rgba(139, 92, 246, 0.11), transparent 65%),
+      radial-gradient(820px 420px at 14% -6%, rgba(34, 211, 238, 0.08), transparent 65%),
+      linear-gradient(180deg, #060b14 0%, #070d18 100%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  input[type="checkbox"],
+  select,
+  input[type="date"],
+  input[type="number"],
+  input[type="text"],
+  textarea {
+    color-scheme: dark;
+  }
+  /* Subtle custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060b14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.35);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card/95 backdrop-blur-sm border border-line rounded-xl p-4 sm:p-5 shadow-card transition-all duration-150;
+  }
+  .card-accent {
+    @apply bg-card backdrop-blur-sm border border-cyan/25 rounded-xl p-4 sm:p-5 shadow-card transition-all duration-150;
+    background-image: linear-gradient(180deg, rgba(34, 211, 238, 0.04) 0%, rgba(15, 23, 38, 0) 42%);
+  }
+  .lift {
+    @apply hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-card-hover cursor-pointer text-left transition-all duration-150;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-ink shadow-btn-primary hover:brightness-110 active:scale-[0.99] disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed transition-all duration-150 whitespace-nowrap;
+    background-image: linear-gradient(135deg, #22d3ee 0%, #38bdf8 55%, #3b82f6 100%);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium bg-raised/90 text-text border border-line hover:bg-elevated hover:border-cyan/35 hover:text-white active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 whitespace-nowrap;
+  }
+  .ghost {
+    @apply bg-raised/90 text-text border border-line hover:bg-elevated hover:border-cyan/35;
+  }
+  .field {
+    @apply bg-side/90 border border-line rounded-lg px-3 py-2 text-sm text-text placeholder:text-muted/60 min-w-0 transition-colors focus:outline-none focus:border-cyan/60 focus:ring-2 focus:ring-cyan/15;
+  }
+  .code-chip {
+    @apply inline-flex items-center font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-cyan/[0.08] text-cyan border border-cyan/20 whitespace-nowrap;
+  }
+  .icon-chip {
+    @apply inline-flex items-center justify-center h-8 w-8 rounded-lg border border-white/[0.08] bg-raised/80 shrink-0;
+  }
+  .table-head {
+    @apply text-[11px] uppercase tracking-[0.08em] text-muted font-medium border-b border-line;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium border whitespace-nowrap;
+  }
+  .pill-ok {
+    @apply pill bg-ok/10 text-ok border-ok/25;
+  }
+  .pill-warn {
+    @apply pill bg-warn/10 text-warn border-warn/25;
+  }
+  .pill-bad {
+    @apply pill bg-bad/10 text-bad border-bad/25;
+  }
+  .pill-cyan {
+    @apply pill bg-cyan/10 text-cyan border-cyan/25;
+  }
+  .pill-violet {
+    @apply pill bg-violet/10 text-violet border-violet/25;
+  }
+  .pill-muted {
+    @apply pill bg-white/[0.04] text-muted border-white/10;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.high-contrast .card,
+.high-contrast .card-accent {
+  border-color: #64748b;
+  background-color: #111d2d;
+}
+.high-contrast .text-muted {
+  color: #cbd5e1;
+}
+.high-contrast :focus-visible {
+  outline-width: 3px;
+}

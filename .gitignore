@@ -1,0 +1,51 @@
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+.clinquery-secret
+*.log
+.DS_Store
+
+# Clinical dataset - NEVER commit
+coherent-clinical-data-csv/
+coherent-clinical-data-csv.zip
+*.csv
+
+# Local backups
+_backup_*/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.bak
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.clinquery-secret
+*.pem
+*.key
+
+# Dependencies and generated files
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+dist/
+build/
+coverage/
